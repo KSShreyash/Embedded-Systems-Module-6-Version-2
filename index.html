@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESD Module 6 — Deep Study Guide</title>
+<style>
+:root{--bg:#0c0e14;--bg2:#13151e;--bg3:#1a1d28;--card:#1e2132;--border:rgba(255,255,255,0.07);--text:#dde1f0;--muted:#7b82a0;--hint:#4e5370;--blue:#5b9cf6;--teal:#3ecfae;--amber:#f5c542;--purple:#a78bfa;--coral:#f47c6a;--green:#5dd88a;--red:#f07070;--pink:#e879a0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.7}
+.sidenav{position:fixed;top:0;left:0;width:220px;height:100vh;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;z-index:100;padding:1rem 0}
+.sidenav .logo{padding:0.5rem 1.25rem 1rem;font-size:0.8rem;font-weight:700;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;border-bottom:1px solid var(--border);margin-bottom:0.5rem}
+.nav-item{display:block;padding:0.45rem 1.25rem;font-size:0.85rem;color:var(--muted);cursor:pointer;border-left:3px solid transparent;transition:all 0.15s;text-decoration:none}
+.nav-item:hover{color:var(--text);background:var(--bg3)}
+.nav-item.active{color:var(--text);border-left-color:var(--accent,var(--blue));background:rgba(91,156,246,0.06)}
+.nav-section{padding:0.75rem 1.25rem 0.3rem;font-size:0.7rem;font-weight:700;color:var(--hint);text-transform:uppercase;letter-spacing:0.12em}
+.main{margin-left:220px}
+.page{display:none;padding:2rem 2.5rem 4rem;max-width:860px}
+.page.active{display:block}
+h1{font-size:2rem;font-weight:700;letter-spacing:-0.5px;margin-bottom:0.4rem}
+h2{font-size:1.35rem;font-weight:600;margin:2rem 0 0.75rem;color:var(--text)}
+h3{font-size:1.05rem;font-weight:600;margin:1.5rem 0 0.5rem}
+p{color:var(--muted);margin-bottom:0.9rem}
+p strong{color:var(--text);font-weight:500}
+ul,ol{color:var(--muted);padding-left:1.4rem;margin-bottom:0.9rem}
+li{margin-bottom:0.3rem}
+li strong{color:var(--text)}
+code{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1px 5px;font-family:monospace;font-size:0.85em;color:var(--amber)}
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem;overflow-x:auto;margin:1rem 0}
+pre code{background:none;border:none;padding:0;color:var(--text);font-size:0.82rem;line-height:1.7}
+.proto-hero{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.proto-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;flex-shrink:0}
+.proto-meta{color:var(--muted);font-size:0.82rem;display:block;margin-top:2px}
+.callout{border-radius:10px;padding:1rem 1.25rem;margin:1.25rem 0}
+.callout.analogy{background:rgba(91,156,246,0.07);border:1px solid rgba(91,156,246,0.2)}
+.callout.tip{background:rgba(245,197,66,0.07);border:1px solid rgba(245,197,66,0.2)}
+.callout.expert{background:rgba(167,139,250,0.07);border:1px solid rgba(167,139,250,0.2)}
+.callout-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem}
+.analogy .callout-label{color:var(--blue)}
+.tip .callout-label{color:var(--amber)}
+.expert .callout-label{color:var(--purple)}
+.grid{display:grid;gap:1rem;margin:1rem 0}
+.grid.c2{grid-template-columns:1fr 1fr}
+.grid.c3{grid-template-columns:1fr 1fr 1fr}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem}
+.card h4{font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent,var(--blue));margin-bottom:0.7rem}
+.card p,.card li{font-size:0.88rem}
+table{width:100%;border-collapse:collapse;font-size:0.86rem;margin:1rem 0}
+th{background:var(--bg3);padding:0.55rem 0.9rem;text-align:left;color:var(--muted);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;border:1px solid var(--border)}
+td{padding:0.5rem 0.9rem;border:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,0.015)}
+td:first-child{color:var(--muted)}
+.diagram-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1.25rem 0;overflow:hidden}
+.diagram-label{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:0.5rem}
+.grid{display:grid;gap:1rem;margin:1rem 0}
+.frame-viz{display:flex;gap:3px;margin:1rem 0;flex-wrap:wrap}
+.fv-field{text-align:center;padding:0.5rem 0.3rem;border-radius:6px;font-size:0.7rem;font-weight:600;flex:1;min-width:38px;border:1px solid var(--border)}
+.fv-field .bits{display:block;font-size:0.62rem;opacity:0.7;margin-top:2px;font-weight:400}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.pros{background:rgba(93,216,138,0.06);border:1px solid rgba(93,216,138,0.2);border-radius:10px;padding:0.9rem 1.1rem}
+.cons{background:rgba(240,112,112,0.06);border:1px solid rgba(240,112,112,0.2);border-radius:10px;padding:0.9rem 1.1rem}
+.pros h4{color:var(--green);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem}
+.cons h4{color:var(--red);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem}
+.pros li{color:var(--green);font-size:0.85rem;margin-bottom:0.3rem}
+.cons li{color:var(--red);font-size:0.85rem;margin-bottom:0.3rem}
+.stepper{border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:1.25rem 0}
+.stepper-header{display:flex;border-bottom:1px solid var(--border);overflow-x:auto}
+.s-tab{padding:0.7rem 1.1rem;font-size:0.82rem;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s;flex-shrink:0}
+.s-tab:hover{color:var(--text);background:var(--bg3)}
+.s-tab.active{color:var(--text);border-bottom-color:var(--accent,var(--blue));background:var(--bg3)}
+.stepper-body{padding:1.25rem;background:var(--bg3);min-height:120px}
+.s-panel{display:none}
+.s-panel.active{display:block}
+.s-panel p{font-size:0.9rem}
+.step-row{display:flex;gap:1rem;margin-bottom:1rem;align-items:flex-start}
+.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;flex-shrink:0;color:#000;margin-top:2px}
+.step-body{flex:1}
+.step-body strong{display:block;font-size:0.95rem;color:var(--text);margin-bottom:3px}
+.step-body p{font-size:0.88rem;margin:0}
+@media(max-width:700px){.sidenav{display:none}.main{margin-left:0}.page{padding:1.25rem}.grid.c2,.grid.c3{grid-template-columns:1fr}.pros-cons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="sidenav">
+  <div class="logo">ESD Module 6</div>
+  <div class="nav-section">Fundamentals</div>
+  <a class="nav-item active" onclick="show('intro',this)">What is communication?</a>
+  <a class="nav-item" onclick="show('serial',this)">Serial vs Parallel</a>
+  <div class="nav-section">Wired Protocols</div>
+  <a class="nav-item" onclick="show('i2c',this)" style="--accent:#5b9cf6">I²C</a>
+  <a class="nav-item" onclick="show('spi',this)" style="--accent:#f47c6a">SPI</a>
+  <a class="nav-item" onclick="show('can',this)" style="--accent:#f5c542">CAN Bus</a>
+  <a class="nav-item" onclick="show('rs232',this)" style="--accent:#5dd88a">RS-232</a>
+  <div class="nav-section">Wireless Protocols</div>
+  <a class="nav-item" onclick="show('zigbee',this)" style="--accent:#3ecfae">ZigBee</a>
+  <a class="nav-item" onclick="show('bluetooth',this)" style="--accent:#a78bfa">Bluetooth</a>
+  <a class="nav-item" onclick="show('wifi',this)" style="--accent:#f47c6a">Wi-Fi</a>
+  <div class="nav-section">Summary</div>
+  <a class="nav-item" onclick="show('compare',this)">Compare All</a>
+  <a class="nav-item" onclick="show('exam',this)">Exam Cheatsheet</a>
+</nav>
+<div class="main">
+
+<!-- INTRO PAGE -->
+<div class="page active" id="page-intro">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(91,156,246,0.15);color:var(--blue)">Tx</div>
+    <div><h1>What is communication?</h1><span class="proto-meta">Start here — absolute basics</span></div>
+  </div>
+  <div class="callout analogy">
+    <div class="callout-label">The big picture</div>
+    <p style="color:var(--text);margin:0">In embedded systems, microcontrollers need to talk to sensors, displays, and other chips. They do this by sending <strong>electrical signals</strong> — patterns of HIGH voltage (1) and LOW voltage (0) called <strong>bits</strong>. A <strong>protocol</strong> is the agreed set of rules for how this happens.</p>
+  </div>
+  <h2>What is a bit?</h2>
+  <p>Everything in a computer is stored as <strong>binary</strong> — just 1s and 0s. A <strong>bit</strong> is one single 1 or 0. A <strong>byte</strong> is 8 bits grouped together. When chips communicate, they send bits one at a time (serial) or many at once (parallel) over wires.</p>
+  <h2>Key terms you MUST know</h2>
+  <table>
+    <tr><th>Term</th><th>Simple meaning</th></tr>
+    <tr><td><strong>Master</strong></td><td>Device that starts and controls communication — like a teacher calling on students</td></tr>
+    <tr><td><strong>Slave</strong></td><td>Device that waits to be addressed and responds — like a student answering when called</td></tr>
+    <tr><td><strong>Clock (SCK)</strong></td><td>Regular pulse signal (like a metronome) that keeps both sides in sync — one tick = send one bit</td></tr>
+    <tr><td><strong>Synchronous</strong></td><td>Sender and receiver share the same clock signal — always perfectly in sync</td></tr>
+    <tr><td><strong>Asynchronous</strong></td><td>No shared clock — both sides agree on speed (baud rate) in advance</td></tr>
+    <tr><td><strong>Full-duplex</strong></td><td>Both sides can send AND receive at the same time — like a phone call</td></tr>
+    <tr><td><strong>Half-duplex</strong></td><td>Only one side sends at a time — like a walkie-talkie (say "over" to switch)</td></tr>
+    <tr><td><strong>ACK</strong></td><td>Acknowledgement — receiver sends a "got it!" signal back to confirm delivery</td></tr>
+    <tr><td><strong>NACK</strong></td><td>Negative Acknowledgement — "I didn't get it" or "I'm busy"</td></tr>
+    <tr><td><strong>Baud rate</strong></td><td>Speed of communication in bits per second (bps). 9600 baud = 9600 bits/second</td></tr>
+    <tr><td><strong>Frame</strong></td><td>A complete unit of data sent — like a complete sentence with start, data, and end</td></tr>
+    <tr><td><strong>Differential signalling</strong></td><td>Using two wires and reading the voltage DIFFERENCE — very noise resistant (CAN uses this)</td></tr>
+    <tr><td><strong>Open-drain</strong></td><td>Devices communicate by pulling a wire LOW; pull-up resistors keep it HIGH otherwise (I²C uses this)</td></tr>
+  </table>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 80">
+      <text x="20" y="18" fill="#5b9cf6" font-size="11" font-weight="600">Wire voltage over time — representing bits:</text>
+      <polyline points="20,60 20,40 90,40 90,60 160,60 160,40 230,40 230,60 300,60 300,40 370,40 370,60 440,60 440,40 510,40 510,60 580,60 580,40 650,40 650,60" fill="none" stroke="#5b9cf6" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="55" y="72" fill="#3ecfae" font-size="10" text-anchor="middle">1</text>
+      <text x="125" y="72" fill="#f47c6a" font-size="10" text-anchor="middle">0</text>
+      <text x="195" y="72" fill="#3ecfae" font-size="10" text-anchor="middle">1</text>
+      <text x="265" y="72" fill="#f47c6a" font-size="10" text-anchor="middle">0</text>
+      <text x="335" y="72" fill="#3ecfae" font-size="10" text-anchor="middle">1</text>
+      <text x="405" y="72" fill="#3ecfae" font-size="10" text-anchor="middle">1</text>
+      <text x="475" y="72" fill="#f47c6a" font-size="10" text-anchor="middle">0</text>
+      <text x="545" y="72" fill="#3ecfae" font-size="10" text-anchor="middle">1</text>
+      <line x1="20" y1="40" x2="660" y2="40" stroke="#3ecfae" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+      <line x1="20" y1="60" x2="660" y2="60" stroke="#f47c6a" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>
+      <text x="662" y="43" fill="#3ecfae" font-size="9">HIGH=1</text>
+      <text x="662" y="63" fill="#f47c6a" font-size="9">LOW=0</text>
+    </svg>
+    <p class="diagram-label">Each time slot = 1 bit. HIGH voltage = binary 1, LOW voltage = binary 0. This byte spells 10101101 = 0xAD.</p>
+  </div>
+  <div class="callout tip">
+    <div class="callout-label">The big picture</div>
+    <p style="margin:0;color:var(--text)">All 7 protocols in Module 6 are different "languages" chips use to talk to each other. Each is optimized for a different scenario — some for nearby chips on a PCB, some for across a building, some for a car, some for IoT networks.</p>
+  </div>
+</div>
+
+<!-- SERIAL vs PARALLEL PAGE -->
+<div class="page" id="page-serial">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(91,156,246,0.15);color:var(--blue)">S/P</div>
+    <div><h1>Serial vs Parallel</h1><span class="proto-meta">The foundation of all embedded communication</span></div>
+  </div>
+  <h2>Parallel communication</h2>
+  <p>Send all 8 bits of a byte <strong>simultaneously</strong> over 8 separate wires. Very fast — like 8 people each carrying one bag at the same time. <strong>Problem:</strong> Uses many wires; chips run out of pins; causes electromagnetic interference (crosstalk) between wires at high speeds.</p>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 180">
+      <text x="60" y="22" fill="#5b9cf6" font-size="12" font-weight="600">Parallel — all 8 bits travel simultaneously</text>
+      <rect x="30" y="38" width="90" height="120" rx="8" fill="#1a1d28" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="75" y="100" fill="#5b9cf6" font-size="11" font-weight="600" text-anchor="middle">Sender</text>
+      <rect x="540" y="38" width="90" height="120" rx="8" fill="#1a1d28" stroke="#3ecfae" stroke-width="1.5"/>
+      <text x="585" y="100" fill="#3ecfae" font-size="11" font-weight="600" text-anchor="middle">Receiver</text>
+      <line x1="120" y1="52" x2="540" y2="52" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="67" x2="540" y2="67" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="82" x2="540" y2="82" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="97" x2="540" y2="97" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="112" x2="540" y2="112" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="127" x2="540" y2="127" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="142" x2="540" y2="142" stroke="#f5c542" stroke-width="1.2"/>
+      <line x1="120" y1="157" x2="540" y2="157" stroke="#f5c542" stroke-width="1.2"/>
+      <text x="330" y="47" fill="#7b82a0" font-size="9" text-anchor="middle">bit 7</text>
+      <text x="330" y="62" fill="#7b82a0" font-size="9" text-anchor="middle">bit 6</text>
+      <text x="330" y="77" fill="#7b82a0" font-size="9" text-anchor="middle">bit 5</text>
+      <text x="330" y="92" fill="#7b82a0" font-size="9" text-anchor="middle">bit 4</text>
+      <text x="330" y="107" fill="#7b82a0" font-size="9" text-anchor="middle">bit 3</text>
+      <text x="330" y="122" fill="#7b82a0" font-size="9" text-anchor="middle">bit 2</text>
+      <text x="330" y="137" fill="#7b82a0" font-size="9" text-anchor="middle">bit 1</text>
+      <text x="330" y="152" fill="#7b82a0" font-size="9" text-anchor="middle">bit 0</text>
+      <text x="330" y="173" fill="#7b82a0" font-size="10" text-anchor="middle">8 wires — fast but pins-hungry and noisy</text>
+    </svg>
+  </div>
+  <h2>Serial communication</h2>
+  <p>Send bits <strong>one at a time</strong> over a single wire. Slower — like one person carrying 8 bags one by one — but only uses 1 wire! Almost all modern embedded protocols use serial communication. Lower pin count, simpler wiring, and works over longer distances.</p>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 120">
+      <text x="60" y="20" fill="#3ecfae" font-size="12" font-weight="600">Serial — bits travel one after another</text>
+      <rect x="30" y="35" width="90" height="50" rx="8" fill="#1a1d28" stroke="#3ecfae" stroke-width="1.5"/>
+      <text x="75" y="63" fill="#3ecfae" font-size="11" text-anchor="middle">Sender</text>
+      <rect x="540" y="35" width="90" height="50" rx="8" fill="#1a1d28" stroke="#3ecfae" stroke-width="1.5"/>
+      <text x="585" y="63" fill="#3ecfae" font-size="11" text-anchor="middle">Receiver</text>
+      <line x1="120" y1="60" x2="540" y2="60" stroke="#3ecfae" stroke-width="2"/>
+      <rect x="140" y="49" width="22" height="22" rx="4" fill="#3ecfae" opacity="0.95"/>
+      <text x="151" y="64" fill="#000" font-size="9" font-weight="700" text-anchor="middle">1</text>
+      <rect x="180" y="49" width="22" height="22" rx="4" fill="#3ecfae" opacity="0.75"/>
+      <text x="191" y="64" fill="#000" font-size="9" font-weight="700" text-anchor="middle">0</text>
+      <rect x="220" y="49" width="22" height="22" rx="4" fill="#3ecfae" opacity="0.55"/>
+      <text x="231" y="64" fill="#000" font-size="9" font-weight="700" text-anchor="middle">1</text>
+      <rect x="260" y="49" width="22" height="22" rx="4" fill="#3ecfae" opacity="0.38"/>
+      <text x="271" y="64" fill="#000" font-size="9" font-weight="700" text-anchor="middle">1</text>
+      <text x="330" y="100" fill="#7b82a0" font-size="10" text-anchor="middle">1 wire — fewer pins, simpler, longer distances</text>
+    </svg>
+  </div>
+  <div class="callout tip">
+    <div class="callout-label">Exam key point</div>
+    <p style="margin:0;color:var(--text)">All 7 protocols in Module 6 — I²C, SPI, CAN, RS-232, ZigBee, Bluetooth, Wi-Fi — are <strong>serial</strong> protocols. They all send bits one at a time over a small number of wires (or wirelessly).</p>
+  </div>
+</div>
+
+<!-- I2C PAGE -->
+<div class="page" id="page-i2c">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(91,156,246,0.15);color:var(--blue)">I²C</div>
+    <div><h1 style="color:var(--blue)">Inter-Integrated Circuit (I²C)</h1><span class="proto-meta">2 wires · Multi-slave · Synchronous · Half-duplex · Philips 1982</span></div>
+  </div>
+  <div class="callout analogy">
+    <div class="callout-label">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>I²C is like a classroom with one teacher and many students.</strong> The teacher (master) calls a student's name (7-bit address). Only that student (slave) responds — all others stay quiet. The teacher controls the bell that keeps everyone in sync (SCL). There are only 2 shared lines for the whole room — one for voice/data (SDA) and one for the bell/clock (SCL).</p>
+  </div>
+  <h2>Why was I²C invented?</h2>
+  <p>In the early 1980s, Philips had TVs with many chips — volume control, tuner, brightness, remote receiver — all needing to share information. Running a separate wire between every pair of chips was too expensive and bulky. In <strong>1982</strong>, Philips invented I²C: a single 2-wire bus where all chips can communicate.</p>
+  <h2>The 2 wires — what exactly do they do?</h2>
+  <div class="grid c2">
+    <div class="card" style="border-color:rgba(91,156,246,0.4)">
+      <h4 style="color:var(--blue)">SDA — Serial Data Line</h4>
+      <p>Carries the actual data bits. It is <strong>bidirectional</strong> — data can travel either way, but not at the same time (half-duplex). When the master writes, master drives SDA. When the master reads, the slave drives SDA.</p>
+    </div>
+    <div class="card" style="border-color:rgba(62,207,174,0.4)">
+      <h4 style="color:var(--teal)">SCL — Serial Clock Line</h4>
+      <p>Carries the clock pulse — generated <strong>only by the master</strong>. Every time SCL pulses HIGH then LOW (one clock cycle), one bit of data on SDA is valid and read. The clock keeps master and slave perfectly synchronized.</p>
+    </div>
+  </div>
+  <h2>Open-drain logic — how multiple devices share 2 wires</h2>
+  <p>Both SDA and SCL use <strong>open-drain</strong> (or open-collector) outputs. Here is exactly how it works:</p>
+  <ul>
+    <li>Both lines are connected to the power supply (VCC) through <strong>pull-up resistors</strong>. Normally both lines are HIGH (idle state).</li>
+    <li>Any device can pull a line <strong>LOW</strong> by connecting it to ground. The device cannot directly drive a line HIGH — it can only release it (let the pull-up resistor pull it back HIGH).</li>
+    <li>This means multiple devices can all share the same two wires without electrically "fighting" each other — a device communicates by pulling low, and releases when done.</li>
+  </ul>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 195">
+      <line x1="40" y1="28" x2="640" y2="28" stroke="#5b9cf6" stroke-width="2"/>
+      <text x="650" y="32" fill="#5b9cf6" font-size="10">VCC</text>
+      <rect x="175" y="36" width="12" height="28" rx="2" fill="none" stroke="#f5c542" stroke-width="1.5"/>
+      <text x="181" y="53" fill="#f5c542" font-size="8" text-anchor="middle">R↑</text>
+      <rect x="395" y="36" width="12" height="28" rx="2" fill="none" stroke="#f5c542" stroke-width="1.5"/>
+      <text x="401" y="53" fill="#f5c542" font-size="8" text-anchor="middle">R↑</text>
+      <line x1="181" y1="64" x2="181" y2="82" stroke="#5b9cf6" stroke-width="1.5"/>
+      <line x1="40" y1="82" x2="640" y2="82" stroke="#5b9cf6" stroke-width="2.5"/>
+      <text x="20" y="86" fill="#5b9cf6" font-size="11" font-weight="600">SDA</text>
+      <line x1="401" y1="64" x2="401" y2="112" stroke="#3ecfae" stroke-width="1.5"/>
+      <line x1="40" y1="112" x2="640" y2="112" stroke="#3ecfae" stroke-width="2.5"/>
+      <text x="20" y="116" fill="#3ecfae" font-size="11" font-weight="600">SCL</text>
+      <rect x="50" y="130" width="110" height="50" rx="8" fill="#1a1d28" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="105" y="155" fill="#5b9cf6" font-size="11" font-weight="700" text-anchor="middle">Master</text>
+      <text x="105" y="170" fill="#7b82a0" font-size="9" text-anchor="middle">(Arduino)</text>
+      <line x1="105" y1="130" x2="105" y2="112" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="85" y1="130" x2="85" y2="82" stroke="#5b9cf6" stroke-width="1"/>
+      <rect x="240" y="130" width="100" height="50" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="290" y="155" fill="#dde1f0" font-size="11" text-anchor="middle">Slave 1</text>
+      <text x="290" y="169" fill="#7b82a0" font-size="8" text-anchor="middle">addr 0x3C</text>
+      <line x1="290" y1="130" x2="290" y2="112" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="270" y1="130" x2="270" y2="82" stroke="#5b9cf6" stroke-width="1"/>
+      <rect x="420" y="130" width="100" height="50" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="470" y="155" fill="#dde1f0" font-size="11" text-anchor="middle">Slave 2</text>
+      <text x="470" y="169" fill="#7b82a0" font-size="8" text-anchor="middle">addr 0x48</text>
+      <line x1="470" y1="130" x2="470" y2="112" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="450" y1="130" x2="450" y2="82" stroke="#5b9cf6" stroke-width="1"/>
+      <text x="340" y="192" fill="#7b82a0" font-size="9" text-anchor="middle">All slaves share SDA and SCL. Pull-up resistors keep lines HIGH when idle.</text>
+    </svg>
+  </div>
+  <h2>I²C addressing — how the right slave is selected</h2>
+  <p>Each slave has a factory-set or hardware-configured <strong>7-bit address</strong> (0 to 127). Some addresses are reserved, leaving about 112 usable. The master sends this address at the start of every message. Every slave hears it — only the matching one responds. A <strong>10-bit addressing</strong> mode exists for larger networks (up to 1024 devices).</p>
+  <h2>Complete I²C message structure</h2>
+  <div class="frame-viz">
+    <div class="fv-field" style="background:#1a3a5c;color:#5b9cf6;border-color:#5b9cf6">START<span class="bits">condition</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0">Slave Addr<span class="bits">7 bits</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0">R/W<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#1a3a2a;color:#3ecfae;border-color:#3ecfae">ACK<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0">Data byte<span class="bits">8 bits</span></div>
+    <div class="fv-field" style="background:#1a3a2a;color:#3ecfae;border-color:#3ecfae">ACK<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#7b82a0">More data<span class="bits">optional</span></div>
+    <div class="fv-field" style="background:#1a3a5c;color:#5b9cf6;border-color:#5b9cf6">STOP<span class="bits">condition</span></div>
+  </div>
+  <div class="stepper">
+    <div class="stepper-header">
+      <div class="s-tab active" onclick="stab(this,'i2c',0)">1. START</div>
+      <div class="s-tab" onclick="stab(this,'i2c',1)">2. Address</div>
+      <div class="s-tab" onclick="stab(this,'i2c',2)">3. R/W bit</div>
+      <div class="s-tab" onclick="stab(this,'i2c',3)">4. ACK</div>
+      <div class="s-tab" onclick="stab(this,'i2c',4)">5. Data</div>
+      <div class="s-tab" onclick="stab(this,'i2c',5)">6. STOP</div>
+    </div>
+    <div class="stepper-body" id="i2c-panels">
+      <div class="s-panel active"><strong>START Condition</strong><p>Master pulls SDA from HIGH to LOW <em>while SCL is still HIGH</em>. This exact sequence (SDA falling while SCL is high) is the universal I²C "attention!" signal. All slaves on the bus notice this transition and start listening for their address. Nothing else can cause this pattern during normal data transfer — data only changes when SCL is LOW.</p></div>
+      <div class="s-panel"><strong>Address Frame — 7 bits sent one by one</strong><p>Master puts bits on SDA one at a time. For each bit: SCL goes LOW (SDA is set), then SCL goes HIGH (SDA is read). This repeats 7 times. Every slave hears all 7 bits and internally compares them against its own stored address. Example: master sends 0x3C (0111100). Only Slave 1 with address 0x3C continues responding.</p></div>
+      <div class="s-panel"><strong>Read/Write bit — 8th bit after START</strong><p>Immediately after the 7-bit address, the master sends one more bit indicating direction:<br><strong>0 (LOW) = WRITE</strong> — master wants to send data TO the slave.<br><strong>1 (HIGH) = READ</strong> — master wants to receive data FROM the slave.<br>This single bit tells the slave whether to prepare to receive or to prepare to send.</p></div>
+      <div class="s-panel"><strong>ACK bit — slave confirms</strong><p>After the 8 bits (7 address + R/W), the master releases SDA and SCL pulses once more. The matching slave pulls SDA LOW — this is the ACK (acknowledgement). It says: "Yes, that's my address! I'm alive and ready."<br>If SDA stays HIGH (no one pulls it low) → NACK — no slave at that address, or the slave is busy. This ACK mechanism happens after every single 8-bit data byte too, providing continuous delivery confirmation.</p></div>
+      <div class="s-panel"><strong>Data Transfer — one byte at a time</strong><p>Now actual data bytes are transferred, 8 bits at a time, MSB first. If WRITE: master puts bits on SDA, clock pulses on SCL. If READ: slave puts bits on SDA, master still generates SCL. After every 8-bit byte, the receiver sends ACK. Multiple bytes can be sent in one transaction — the master keeps going until it sends a STOP or Repeated START.</p></div>
+      <div class="s-panel"><strong>STOP Condition</strong><p>Master pulls SDA from LOW to HIGH <em>while SCL is HIGH</em>. This is the opposite of START — it signals end of communication. The bus returns to idle (both SDA and SCL HIGH). All slaves go back to waiting mode. A "Repeated START" (Sr) can be sent instead of STOP to immediately start a new message to a different slave without releasing the bus — useful for atomic operations like read-after-write.</p></div>
+    </div>
+  </div>
+  <h2>I²C waveform — START/STOP rules</h2>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 120">
+      <text x="20" y="16" fill="#5b9cf6" font-size="11" font-weight="600">SDA</text>
+      <text x="20" y="76" fill="#3ecfae" font-size="11" font-weight="600">SCL</text>
+      <polyline points="50,22 82,22 82,42 102,42 102,22 130,22 130,42 160,42 160,22 190,22 190,42 220,42 220,22 250,22 250,42 280,42 280,22 310,22 310,42 340,42 340,22 370,22 370,42 400,42 400,22 430,22 430,42 460,42 460,22 490,22" fill="none" stroke="#5b9cf6" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="50,82 88,82 88,62 98,62 98,82 128,82 128,62 138,62 138,82 188,82 188,62 198,62 198,82 248,82 248,62 258,62 258,82 308,82 308,62 318,62 318,82 368,82 368,62 378,62 378,82 428,82 428,62 438,62 438,82 488,82 488,62 498,62 498,82" fill="none" stroke="#3ecfae" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="82" y1="15" x2="82" y2="105" stroke="#f5c542" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6"/>
+      <line x1="460" y1="15" x2="460" y2="105" stroke="#f5c542" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.6"/>
+      <text x="66" y="112" fill="#f5c542" font-size="9" text-anchor="middle">START</text>
+      <text x="155" y="112" fill="#7b82a0" font-size="9" text-anchor="middle">Addr bits</text>
+      <text x="285" y="112" fill="#3ecfae" font-size="9" text-anchor="middle">ACK</text>
+      <text x="370" y="112" fill="#7b82a0" font-size="9" text-anchor="middle">Data bits</text>
+      <text x="475" y="112" fill="#f5c542" font-size="9" text-anchor="middle">STOP</text>
+    </svg>
+    <p class="diagram-label">RULE: SDA can only change when SCL is LOW. START and STOP are the ONLY exceptions where SDA changes while SCL is HIGH.</p>
+  </div>
+  <h2>Arduino Wire Library — all functions explained</h2>
+  <table>
+    <tr><th>Function</th><th>What it does</th><th>When to use</th></tr>
+    <tr><td><code>Wire.begin()</code></td><td>Initialize I²C as master. No address needed for master.</td><td><code>setup()</code> on master</td></tr>
+    <tr><td><code>Wire.begin(8)</code></td><td>Initialize as slave with address 8 (can be 1–127).</td><td><code>setup()</code> on slave</td></tr>
+    <tr><td><code>Wire.beginTransmission(addr)</code></td><td>Start a message to slave at addr. Queues the START + address.</td><td>Before write</td></tr>
+    <tr><td><code>Wire.write(data)</code></td><td>Queue a byte (or array) to send.</td><td>Between begin/endTransmission</td></tr>
+    <tr><td><code>Wire.endTransmission()</code></td><td>Actually send queued data + STOP condition.</td><td>After write</td></tr>
+    <tr><td><code>Wire.requestFrom(addr,n)</code></td><td>Ask slave addr to send back n bytes. Master generates clock while slave sends.</td><td>To READ from slave</td></tr>
+    <tr><td><code>Wire.available()</code></td><td>Returns number of bytes waiting in receive buffer.</td><td>Check before reading</td></tr>
+    <tr><td><code>Wire.read()</code></td><td>Read one byte from receive buffer.</td><td>Inside <code>while(Wire.available())</code></td></tr>
+    <tr><td><code>Wire.onReceive(fn)</code></td><td>Slave: register function fn to call when master sends data.</td><td>Slave setup</td></tr>
+    <tr><td><code>Wire.onRequest(fn)</code></td><td>Slave: register function fn to call when master requests data.</td><td>Slave setup</td></tr>
+  </table>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Only 2 wires for any number of devices</li><li>Multi-master and multi-slave support</li><li>ACK/NACK confirms every byte</li><li>Address-based selection (no extra CS pins)</li><li>Clock stretching for slow devices</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>Slower than SPI (400kbps standard)</li><li>Only 112 usable 7-bit addresses</li><li>Pull-up resistors waste power</li><li>Half-duplex — can't send and receive simultaneously</li><li>Complex multi-master arbitration</li></ul></div>
+  </div>
+  <div class="callout expert">
+    <div class="callout-label">Expert depth</div>
+    <p style="color:var(--text);margin:0"><strong>Clock stretching:</strong> A slow slave can stall the master by holding SCL LOW even when the master tries to raise it. The master detects this and waits. This is unique to I²C — the slave can literally pause the master.<br><br>
+    <strong>Multi-master arbitration:</strong> Two masters can start simultaneously. Both watch SDA. If a master sends HIGH but sees LOW on the bus (another master pulled it low), that master immediately stops and waits. The one with the dominant (lower) bit wins — exactly like CAN arbitration. No data is lost.</p>
+  </div>
+</div>
+
+<!-- SPI PAGE -->
+<div class="page" id="page-spi">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(244,124,106,0.15);color:var(--coral)">SPI</div>
+    <div><h1 style="color:var(--coral)">Serial Peripheral Interface (SPI)</h1><span class="proto-meta">4 wires · Single master · Full-duplex · Fastest wired protocol</span></div>
+  </div>
+  <div class="callout analogy" style="border-color:rgba(244,124,106,0.3);background:rgba(244,124,106,0.06)">
+    <div class="callout-label" style="color:var(--coral)">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>SPI is like a telephone operator with a switchboard.</strong> The operator (master) has 4 dedicated lines: a line to speak (MOSI), a line to listen (MISO), a clock to stay in sync (SCLK), and a "dial" that selects which person to talk to (CS). Unlike I²C which uses addresses like "calling by name," SPI uses physical switches — like plugging a cable into a specific socket. And unlike a walkie-talkie, you can speak and listen simultaneously (full-duplex)!</p>
+  </div>
+  <h2>The 4 signal lines — in detail</h2>
+  <div class="grid c2">
+    <div class="card" style="border-color:rgba(244,124,106,0.4)">
+      <h4 style="color:var(--coral)">MOSI — Master Out Slave In</h4>
+      <p>Data flows from Master → Slave. Master puts bits on this line. The selected slave reads them. Think: "Master speaks here."</p>
+    </div>
+    <div class="card" style="border-color:rgba(244,124,106,0.4)">
+      <h4 style="color:var(--coral)">MISO — Master In Slave Out</h4>
+      <p>Data flows from Slave → Master. The slave puts response bits here simultaneously. Think: "Master listens here."</p>
+    </div>
+    <div class="card" style="border-color:rgba(244,124,106,0.4)">
+      <h4 style="color:var(--coral)">SCLK — Serial Clock</h4>
+      <p>Generated only by the master. On each clock edge, one bit is read/written on MOSI and MISO simultaneously — this is what makes SPI full-duplex.</p>
+    </div>
+    <div class="card" style="border-color:rgba(244,124,106,0.4)">
+      <h4 style="color:var(--coral)">CS/SS — Chip/Slave Select</h4>
+      <p>Normally HIGH (inactive). Master pulls a specific slave's CS LOW to select it. All other slaves ignore traffic while their CS is HIGH. One CS pin needed per slave.</p>
+    </div>
+  </div>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 220">
+      <rect x="30" y="70" width="110" height="110" rx="8" fill="#1a1d28" stroke="#f47c6a" stroke-width="2"/>
+      <text x="85" y="118" fill="#f47c6a" font-size="12" font-weight="700" text-anchor="middle">MASTER</text>
+      <text x="85" y="135" fill="#7b82a0" font-size="9" text-anchor="middle">(Arduino)</text>
+      <rect x="410" y="40" width="110" height="55" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="465" y="70" fill="#dde1f0" font-size="10" text-anchor="middle">Slave 1</text>
+      <text x="465" y="84" fill="#7b82a0" font-size="8" text-anchor="middle">SD Card</text>
+      <rect x="410" y="130" width="110" height="55" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="465" y="160" fill="#dde1f0" font-size="10" text-anchor="middle">Slave 2</text>
+      <text x="465" y="174" fill="#7b82a0" font-size="8" text-anchor="middle">LCD Display</text>
+      <line x1="140" y1="90" x2="410" y2="63" stroke="#f47c6a" stroke-width="1.5"/>
+      <line x1="140" y1="90" x2="410" y2="153" stroke="#f47c6a" stroke-width="1.5"/>
+      <text x="270" y="70" fill="#f47c6a" font-size="10" text-anchor="middle">MOSI (shared)</text>
+      <line x1="140" y1="108" x2="410" y2="73" stroke="#3ecfae" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <line x1="140" y1="108" x2="410" y2="163" stroke="#3ecfae" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="270" y="115" fill="#3ecfae" font-size="10" text-anchor="middle">MISO (shared)</text>
+      <line x1="140" y1="126" x2="410" y2="82" stroke="#f5c542" stroke-width="1.5"/>
+      <line x1="140" y1="126" x2="410" y2="172" stroke="#f5c542" stroke-width="1.5"/>
+      <text x="270" y="146" fill="#f5c542" font-size="10" text-anchor="middle">SCLK (shared)</text>
+      <line x1="140" y1="150" x2="410" y2="57" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="240" y="175" fill="#a78bfa" font-size="9" text-anchor="middle">CS1 (individual)</text>
+      <line x1="140" y1="164" x2="410" y2="148" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="240" y="200" fill="#a78bfa" font-size="9" text-anchor="middle">CS2 (individual)</text>
+    </svg>
+    <p class="diagram-label">MOSI, MISO, SCLK are shared by all slaves. Each slave needs its own dedicated CS line from the master.</p>
+  </div>
+  <h2>How SPI works — step by step</h2>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">1</div><div class="step-body"><strong>Master starts clock (SCLK)</strong><p>The master begins generating a clock signal. SPI has no idle state waiting — the moment the clock starts and CS is pulled low, transfer begins immediately.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">2</div><div class="step-body"><strong>Master pulls CS LOW to select a slave</strong><p>The master pulls the target slave's CS pin to 0V (LOW). That slave wakes up and listens to MOSI/SCLK. All other slaves (CS HIGH) ignore everything on the bus.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">3</div><div class="step-body"><strong>Simultaneous data exchange — full-duplex</strong><p>On every clock pulse: the master shifts out 1 bit on MOSI (MSB first) AND simultaneously the slave shifts out 1 bit on MISO (LSB first). Both devices have a shift register — like two gears turning together. After 8 clock pulses = 1 byte exchanged in both directions simultaneously.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">4</div><div class="step-body"><strong>CS goes HIGH — transaction ends</strong><p>After all bytes are exchanged, master pulls CS HIGH. The slave is deselected and stops responding. Master can now select a different slave by pulling a different CS pin LOW.</p></div></div>
+  <h2>SPI Clock Modes — CPOL and CPHA</h2>
+  <p>SPI has 4 clock modes, defined by two settings. You must configure both master and slave to the same mode, or data will be wrong.</p>
+  <ul>
+    <li><strong>CPOL (Clock Polarity):</strong> What voltage is the clock when idle (not transmitting)? CPOL=0 → idle LOW. CPOL=1 → idle HIGH.</li>
+    <li><strong>CPHA (Clock Phase):</strong> On which clock edge is data sampled? CPHA=0 → first (leading) edge. CPHA=1 → second (trailing) edge.</li>
+  </ul>
+  <table>
+    <tr><th>Mode</th><th>CPOL</th><th>CPHA</th><th>Clock idle</th><th>Data captured on</th><th>Typical devices</th></tr>
+    <tr><td>Mode 0</td><td>0</td><td>0</td><td>LOW</td><td>Rising edge</td><td>Most sensors, SD cards, most common</td></tr>
+    <tr><td>Mode 1</td><td>0</td><td>1</td><td>LOW</td><td>Falling edge</td><td>Some ADCs</td></tr>
+    <tr><td>Mode 2</td><td>1</td><td>0</td><td>HIGH</td><td>Falling edge</td><td>Some shift registers</td></tr>
+    <tr><td>Mode 3</td><td>1</td><td>1</td><td>HIGH</td><td>Rising edge</td><td>Some sensors</td></tr>
+  </table>
+  <h2>Two wiring configurations</h2>
+  <div class="grid c2">
+    <div class="card" style="--accent:var(--coral)">
+      <h4>Independent Slave (Normal)</h4>
+      <p>Each slave has its own CS line from the master. MOSI, MISO, SCLK are shared. Master selects one slave at a time by pulling its CS LOW. Simple, fast, but needs one GPIO pin per slave.</p>
+    </div>
+    <div class="card" style="--accent:var(--coral)">
+      <h4>Daisy Chain</h4>
+      <p>One CS line activates all slaves. MISO of slave 1 → MOSI of slave 2 → … → MISO of last slave → Master. Data ripples through all slaves. Saves CS pins but all slaves must be compatible with daisy-chaining.</p>
+    </div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Fastest wired protocol (up to 10 Mbps+)</li><li>Full-duplex — simultaneous TX and RX</li><li>No overhead bits (no address, no ACK bits)</li><li>Not limited to 8-bit data widths</li><li>Simple to implement in hardware and software</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>4 wires minimum vs 2 for I²C</li><li>One extra CS pin per additional slave</li><li>Only ONE master allowed</li><li>No ACK — no built-in error detection</li><li>Short distance only (on PCB board)</li></ul></div>
+  </div>
+</div>
+
+<!-- CAN PAGE -->
+<div class="page" id="page-can">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(245,197,66,0.15);color:var(--amber)">CAN</div>
+    <div><h1 style="color:var(--amber)">Controller Area Network (CAN Bus)</h1><span class="proto-meta">2 wires · Multi-master · Priority-based · Automotive standard · Bosch 1983</span></div>
+  </div>
+  <div class="callout analogy" style="border-color:rgba(245,197,66,0.3);background:rgba(245,197,66,0.06)">
+    <div class="callout-label" style="color:var(--amber)">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>CAN is like a school PA (public address) system.</strong> One shared speaker wire runs to every classroom (ECU). Any classroom can make an announcement (transmit) when the channel is free. Each announcement has a topic/ID number — classrooms only react to topics relevant to them. If two classrooms try to announce at the same time, the one with the more important (lower-numbered) topic automatically wins — the other backs off without any data loss.</p>
+  </div>
+  <h2>Why CAN was invented — the automotive problem</h2>
+  <p>By the 1980s, a modern car had 50–100+ Electronic Control Units (ECUs): one for ABS braking, one for airbags, one for the engine, one for the dashboard, one for power windows, etc. If every ECU needed a wire to every other ECU, a car would require <strong>kilometres of wiring</strong> — heavy, expensive, and unreliable. Bosch solved this in 1983 by designing CAN: one shared 2-wire bus where all ECUs communicate. Mercedes-Benz first used it in production cars in 1991.</p>
+  <h2>CAN's secret weapon — differential signalling</h2>
+  <p>Unlike I²C and SPI which use a single wire with HIGH/LOW voltage, CAN uses <strong>two wires</strong> (CAN_H and CAN_L) and encodes bits in the voltage <em>difference</em> between them:</p>
+  <div class="grid c2">
+    <div class="card" style="border-color:rgba(245,197,66,0.4);background:rgba(30,34,50,0.8)">
+      <h4 style="color:var(--amber)">Dominant bit (logic 0)</h4>
+      <p>CAN_H pulled to ~3.5V, CAN_L pulled to ~1.5V.<br>Difference = 2V → bus reads as 0 (dominant).</p>
+    </div>
+    <div class="card" style="border-color:rgba(91,156,246,0.3);background:rgba(30,34,50,0.8)">
+      <h4 style="color:var(--blue)">Recessive bit (logic 1)</h4>
+      <p>Both CAN_H and CAN_L float to ~2.5V.<br>Difference = 0V → bus reads as 1 (recessive).</p>
+    </div>
+  </div>
+  <p>Any electrical noise from the car engine affects <em>both</em> wires equally. Since CAN reads only the <em>difference</em>, the noise cancels out perfectly. This is why CAN works reliably inside a noisy car engine bay.</p>
+  <p><strong>Termination:</strong> A 120-ohm resistor is placed at each end of the CAN bus to prevent signal reflections (echoes) that would corrupt data.</p>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 190">
+      <line x1="40" y1="85" x2="640" y2="85" stroke="#f5c542" stroke-width="2.5"/>
+      <line x1="40" y1="105" x2="640" y2="105" stroke="#f47c6a" stroke-width="2.5"/>
+      <text x="18" y="90" fill="#f5c542" font-size="10" font-weight="700">H</text>
+      <text x="18" y="110" fill="#f47c6a" font-size="10" font-weight="700">L</text>
+      <rect x="36" y="77" width="10" height="36" rx="2" fill="none" stroke="#7b82a0" stroke-width="1.5"/>
+      <text x="41" y="98" fill="#7b82a0" font-size="7" text-anchor="middle">120Ω</text>
+      <rect x="634" y="77" width="10" height="36" rx="2" fill="none" stroke="#7b82a0" stroke-width="1.5"/>
+      <text x="639" y="98" fill="#7b82a0" font-size="7" text-anchor="middle">120Ω</text>
+      <rect x="70" y="118" width="90" height="55" rx="8" fill="#1a1d28" stroke="#f5c542" stroke-width="1.5"/>
+      <text x="115" y="143" fill="#f5c542" font-size="9" font-weight="700" text-anchor="middle">Engine ECU</text>
+      <text x="115" y="157" fill="#7b82a0" font-size="8" text-anchor="middle">sends speed data</text>
+      <line x1="115" y1="118" x2="115" y2="105" stroke="#f47c6a" stroke-width="1"/>
+      <line x1="115" y1="118" x2="115" y2="85" stroke="#f5c542" stroke-width="1"/>
+      <rect x="210" y="18" width="90" height="50" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="255" y="40" fill="#dde1f0" font-size="9" text-anchor="middle">ABS ECU</text>
+      <text x="255" y="53" fill="#7b82a0" font-size="8" text-anchor="middle">braking control</text>
+      <line x1="255" y1="68" x2="255" y2="85" stroke="#f5c542" stroke-width="1"/>
+      <line x1="255" y1="68" x2="255" y2="105" stroke="#f47c6a" stroke-width="1"/>
+      <rect x="360" y="118" width="90" height="55" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="405" y="143" fill="#dde1f0" font-size="9" text-anchor="middle">Airbag ECU</text>
+      <line x1="405" y1="118" x2="405" y2="105" stroke="#f47c6a" stroke-width="1"/>
+      <line x1="405" y1="118" x2="405" y2="85" stroke="#f5c542" stroke-width="1"/>
+      <rect x="490" y="18" width="90" height="50" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="535" y="40" fill="#dde1f0" font-size="9" text-anchor="middle">Dashboard ECU</text>
+      <text x="535" y="53" fill="#7b82a0" font-size="8" text-anchor="middle">speedometer</text>
+      <line x1="535" y1="68" x2="535" y2="85" stroke="#f5c542" stroke-width="1"/>
+      <line x1="535" y1="68" x2="535" y2="105" stroke="#f47c6a" stroke-width="1"/>
+      <text x="340" y="182" fill="#7b82a0" font-size="9" text-anchor="middle">All ECUs share one CAN bus. Any ECU can send; all ECUs receive and filter by message ID.</text>
+    </svg>
+    <p class="diagram-label">Differential pair = CAN_H (yellow) and CAN_L (coral). 120Ω termination resistors at both bus ends.</p>
+  </div>
+  <h2>CAN Standard Frame — every field explained</h2>
+  <div class="frame-viz">
+    <div class="fv-field" style="background:#2a2010;color:#f5c542;border-color:#f5c542">SOF<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0;flex:2">Identifier<span class="bits">11 bits</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0">RTR<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0">IDE<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#7b82a0">r0<span class="bits">1 bit</span></div>
+    <div class="fv-field" style="background:#2a2010;color:#f5c542;border-color:#f5c542">DLC<span class="bits">4 bits</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0;flex:3">Data<span class="bits">0–64 bits</span></div>
+    <div class="fv-field" style="background:#1a2a1a;color:#5dd88a;border-color:#5dd88a">CRC<span class="bits">15+1 bits</span></div>
+    <div class="fv-field" style="background:#1a2a1a;color:#5dd88a;border-color:#5dd88a">ACK<span class="bits">2 bits</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#7b82a0">EOF<span class="bits">7 bits</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#7b82a0">IFS<span class="bits">3 bits</span></div>
+  </div>
+  <table>
+    <tr><th>Field</th><th>Size</th><th>Meaning</th></tr>
+    <tr><td>SOF (Start of Frame)</td><td>1 dominant bit (0)</td><td>Signals start of message. All nodes synchronize their clocks to this bit's falling edge.</td></tr>
+    <tr><td>Identifier</td><td>11 bits (standard) / 29 bits (extended)</td><td>Unique message ID. Serves double duty: identifies message type AND determines priority (lower = higher priority).</td></tr>
+    <tr><td>RTR (Remote Transmission Request)</td><td>1 bit</td><td>Dominant (0) = this is a Data Frame (I'm sending data). Recessive (1) = this is a Remote Frame (I'm requesting data from someone).</td></tr>
+    <tr><td>IDE (Identifier Extension)</td><td>1 bit</td><td>Dominant (0) = standard frame (11-bit ID). Recessive (1) = extended frame (29-bit ID). Differentiates frame formats.</td></tr>
+    <tr><td>r0 (Reserved)</td><td>1 bit</td><td>Reserved for future versions. Always transmitted as dominant (0).</td></tr>
+    <tr><td>DLC (Data Length Code)</td><td>4 bits</td><td>How many data bytes follow — value 0 to 8. Receiver uses this to know how many bytes to read.</td></tr>
+    <tr><td>Data Field</td><td>0 to 64 bits (0–8 bytes)</td><td>The actual payload — sensor readings, commands, status bytes. Maximum 8 bytes per frame.</td></tr>
+    <tr><td>CRC (Cyclic Redundancy Check)</td><td>15 bits + 1 delimiter</td><td>Error detection checksum. Transmitter calculates CRC from all previous bits. Receiver recalculates and compares — any mismatch = error.</td></tr>
+    <tr><td>ACK</td><td>2 bits (ACK slot + delimiter)</td><td>Transmitter sends recessive (1) in ACK slot. ANY receiver that correctly received the frame pulls it dominant (0). If ACK stays recessive = no one received it successfully.</td></tr>
+    <tr><td>EOF (End of Frame)</td><td>7 recessive bits</td><td>Marks end of the frame. Any dominant bit here signals an error.</td></tr>
+    <tr><td>IFS (Interframe Space)</td><td>3 recessive bits</td><td>Minimum gap between consecutive frames. Gives nodes time to process the received frame and move it to their receive buffer.</td></tr>
+  </table>
+  <h2>CAN Arbitration — how priority works without collision</h2>
+  <p>Multiple nodes can attempt to transmit at the same time. CAN resolves this elegantly with <strong>bitwise arbitration</strong>:</p>
+  <div class="step-row"><div class="step-num" style="background:var(--amber)">1</div><div class="step-body"><strong>Multiple nodes start sending their ID simultaneously after detecting an idle bus.</strong></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--amber)">2</div><div class="step-body"><strong>Dominant beats recessive.</strong><p>On each bit: if any node transmits dominant (0), the bus is dominant regardless of what others send. A node transmitting recessive (1) but seeing the bus is dominant (0) knows it lost.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--amber)">3</div><div class="step-body"><strong>Losers back off silently.</strong><p>The losing node stops transmitting immediately and becomes a receiver. It will retry when the bus is idle. No data is corrupted — the winner continues as if nothing happened.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--amber)">4</div><div class="step-body"><strong>Lowest ID number wins.</strong><p>Since 0 (dominant) always beats 1 (recessive), the node with the smallest binary ID number always wins. Engineers assign low IDs to critical messages (airbag = ID 0x001) and high IDs to less critical ones (window = ID 0x4FF).</p></div></div>
+  <h2>Bit stuffing explained</h2>
+  <p>After 5 consecutive bits of the same polarity in any part of the frame (SOF through CRC), the transmitter automatically inserts an extra bit of the opposite polarity. Receivers know this rule and discard those stuffed bits. Purpose: ensures clock synchronization never drifts due to long runs of identical bits. Error: if 6 consecutive same-polarity bits appear (no stuffing happened), a "Bit Stuffing Error" is flagged.</p>
+  <h2>4 Frame types</h2>
+  <div class="grid c2">
+    <div class="card" style="--accent:var(--amber)"><h4>Data Frame</h4><p>Normal frame for sending data. Contains all fields shown above including the data payload (up to 8 bytes).</p></div>
+    <div class="card" style="--accent:var(--amber)"><h4>Remote Frame (RTR=1)</h4><p>Requests data from another node. Same structure but NO data field. RTR bit is recessive. The addressed node responds with a Data Frame.</p></div>
+    <div class="card" style="--accent:var(--red)"><h4>Error Frame</h4><p>Automatically generated when a node detects any error. Error Flag (6 dominant bits) + Error Delimiter (8 recessive bits). Aborts the current frame so it can be retransmitted.</p></div>
+    <div class="card" style="--accent:var(--red)"><h4>Overload Frame</h4><p>Sent when a node needs more time to process. Similar structure to Error Frame but generated between frames. Adds delay before next frame starts.</p></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Only 2 wires for entire network</li><li>Multi-master — no single point of failure</li><li>Differential signalling = very noise resistant</li><li>Non-destructive arbitration (no data lost)</li><li>CRC + ACK = strong error detection</li><li>Works at 1 km range</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>Max 8 bytes per frame (small payload)</li><li>Speed decreases with bus length</li><li>Only 2 OSI layers (no routing)</li><li>Complex error handling logic</li></ul></div>
+  </div>
+</div>
+
+<!-- RS-232 PAGE -->
+<div class="page" id="page-rs232">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(93,216,138,0.15);color:var(--green)">232</div>
+    <div><h1 style="color:var(--green)">RS-232 Serial Interface</h1><span class="proto-meta">Asynchronous · Point-to-point · DTE–DCE · EIA Standard 1969</span></div>
+  </div>
+  <div class="callout analogy" style="border-color:rgba(93,216,138,0.3);background:rgba(93,216,138,0.06)">
+    <div class="callout-label" style="color:var(--green)">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>RS-232 is like a telephone call from your home to the exchange.</strong> Your phone (DTE = computer) connects to the local exchange (DCE = modem). The exchange connects to the wider network. RS-232 is strictly the wire standard between your phone and the exchange. Key quirk: unlike normal logic where HIGH=1, RS-232 uses INVERTED voltage — <strong>negative voltage means 1, positive voltage means 0!</strong></p>
+  </div>
+  <h2>Background and purpose</h2>
+  <p>RS-232 (Recommended Standard 232, revision C) was standardized by the EIA in <strong>1969</strong>, in cooperation with Bell Systems and computer manufacturers. Before RS-232, every company used its own connector and signal levels — nothing was compatible. RS-232 created a universal standard for connecting computers (DTE) to modems (DCE) to communicate over telephone lines.</p>
+  <h2>DTE vs DCE — the two ends of every RS-232 link</h2>
+  <div class="grid c2">
+    <div class="card" style="border-color:rgba(93,216,138,0.4)">
+      <h4 style="color:var(--green)">DTE — Data Terminal Equipment</h4>
+      <p>Generates and consumes data. Examples: computer, microcontroller (Arduino), terminal, cash register, barcode scanner. The "source" or "destination" of the information.</p>
+    </div>
+    <div class="card" style="border-color:rgba(93,216,138,0.4)">
+      <h4 style="color:var(--green)">DCE — Data Communication Equipment</h4>
+      <p>Carries or transmits data between DTEs. Examples: modem, DSL adapter, cable converter. Converts signals from the DTE into a form suitable for transmission over a network.</p>
+    </div>
+  </div>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 95">
+      <rect x="20" y="22" width="90" height="50" rx="8" fill="#1a1d28" stroke="#5dd88a" stroke-width="1.5"/>
+      <text x="65" y="44" fill="#5dd88a" font-size="10" font-weight="700" text-anchor="middle">DTE</text>
+      <text x="65" y="58" fill="#7b82a0" font-size="8" text-anchor="middle">Computer</text>
+      <rect x="170" y="22" width="90" height="50" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="215" y="44" fill="#dde1f0" font-size="10" text-anchor="middle">DCE</text>
+      <text x="215" y="58" fill="#7b82a0" font-size="8" text-anchor="middle">Modem</text>
+      <rect x="320" y="14" width="90" height="66" rx="8" fill="#1a1d28" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="365" y="45" fill="#a78bfa" font-size="9" text-anchor="middle">Telephone</text>
+      <text x="365" y="58" fill="#a78bfa" font-size="9" text-anchor="middle">Network</text>
+      <rect x="470" y="22" width="90" height="50" rx="8" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/>
+      <text x="515" y="44" fill="#dde1f0" font-size="10" text-anchor="middle">DCE</text>
+      <text x="515" y="58" fill="#7b82a0" font-size="8" text-anchor="middle">Modem</text>
+      <rect x="580" y="22" width="90" height="50" rx="8" fill="#1a1d28" stroke="#5dd88a" stroke-width="1.5"/>
+      <text x="625" y="44" fill="#5dd88a" font-size="10" font-weight="700" text-anchor="middle">DTE</text>
+      <text x="625" y="58" fill="#7b82a0" font-size="8" text-anchor="middle">Terminal</text>
+      <line x1="110" y1="47" x2="170" y2="47" stroke="#5dd88a" stroke-width="1.5"/>
+      <text x="140" y="41" fill="#5dd88a" font-size="8" text-anchor="middle">RS-232</text>
+      <line x1="260" y1="47" x2="320" y2="47" stroke="#7b82a0" stroke-width="1"/>
+      <line x1="410" y1="47" x2="470" y2="47" stroke="#7b82a0" stroke-width="1"/>
+      <line x1="560" y1="47" x2="580" y2="47" stroke="#5dd88a" stroke-width="1.5"/>
+      <text x="570" y="41" fill="#5dd88a" font-size="8" text-anchor="middle">RS-232</text>
+      <text x="340" y="88" fill="#7b82a0" font-size="9" text-anchor="middle">RS-232 only defines the DTE↔DCE interface — not the network itself</text>
+    </svg>
+  </div>
+  <h2>RS-232 voltage logic — inverted and wide!</h2>
+  <div class="grid c2">
+    <div class="card" style="background:rgba(240,112,112,0.07);border-color:rgba(240,112,112,0.3)">
+      <h4 style="color:var(--red)">Logic 1 = MARK = NEGATIVE voltage</h4>
+      <p style="font-size:0.95rem">-3V to -15V. In practice usually -12V. <strong>Negative means binary 1</strong> — opposite of normal logic!</p>
+    </div>
+    <div class="card" style="background:rgba(93,216,138,0.07);border-color:rgba(93,216,138,0.3)">
+      <h4 style="color:var(--green)">Logic 0 = SPACE = POSITIVE voltage</h4>
+      <p style="font-size:0.95rem">+3V to +15V. In practice usually +12V. <strong>Positive means binary 0</strong> — opposite of normal logic!</p>
+    </div>
+  </div>
+  <p>The range -3V to +3V is an undefined "dead zone" (noise margin). This wide voltage swing makes RS-232 immune to noise but also means you <strong>cannot connect RS-232 directly to a 3.3V or 5V microcontroller</strong> — you need a level converter chip like the <strong>MAX232</strong>.</p>
+  <h2>RS-232 signals — DB-9 connector pinout</h2>
+  <table>
+    <tr><th>Pin</th><th>Signal</th><th>Direction</th><th>Full name</th><th>What it does</th></tr>
+    <tr><td>1</td><td>DCD</td><td>DCE→DTE</td><td>Data Carrier Detect</td><td>Modem signals it has connected to a remote modem</td></tr>
+    <tr><td>2</td><td>RXD</td><td>DCE→DTE</td><td>Receive Data</td><td>Serial data arriving at the DTE from DCE</td></tr>
+    <tr><td>3</td><td>TXD</td><td>DTE→DCE</td><td>Transmit Data</td><td>Serial data sent from DTE to DCE</td></tr>
+    <tr><td>4</td><td>DTR</td><td>DTE→DCE</td><td>Data Terminal Ready</td><td>Computer signals it is powered on and ready to communicate</td></tr>
+    <tr><td>5</td><td>GND</td><td>—</td><td>Signal Ground</td><td>Common voltage reference for all signals</td></tr>
+    <tr><td>6</td><td>DSR</td><td>DCE→DTE</td><td>Data Set Ready</td><td>Modem signals it is powered on and ready</td></tr>
+    <tr><td>7</td><td>RTS</td><td>DTE→DCE</td><td>Request To Send</td><td>Computer says "I want to send data — are you ready?"</td></tr>
+    <tr><td>8</td><td>CTS</td><td>DCE→DTE</td><td>Clear To Send</td><td>Modem replies "Yes, go ahead and send"</td></tr>
+    <tr><td>9</td><td>RI</td><td>DCE→DTE</td><td>Ring Indicator</td><td>Modem signals it detects a ring (incoming call)</td></tr>
+  </table>
+  <h2>Hardware handshaking — RTS/CTS flow control</h2>
+  <div class="step-row"><div class="step-num" style="background:var(--green)">1</div><div class="step-body"><strong>DTE asserts RTS (pulls HIGH)</strong><p>Computer says: "I have data to send. Can you receive it right now?"</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--green)">2</div><div class="step-body"><strong>DCE asserts CTS (pulls HIGH)</strong><p>Modem says: "Yes, my buffer is empty and I'm ready. Please go ahead."</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--green)">3</div><div class="step-body"><strong>DTE sends data on TXD</strong><p>Data flows. If at any point the modem becomes busy (buffer full), it drops CTS LOW. The DTE immediately pauses until CTS goes HIGH again.</p></div></div>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Full-duplex (separate TXD and RXD)</li><li>Excellent noise immunity (large voltage swing)</li><li>Hardware flow control (RTS/CTS)</li><li>Mature, universally understood standard</li><li>Simple — only 3 wires needed for basic operation (TXD, RXD, GND)</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>Short range only (~15 metres)</li><li>Point-to-point — cannot have a bus with multiple devices</li><li>Needs level converter chip for microcontrollers</li><li>Relatively slow (115.2 kbps typical max)</li><li>Large DB-9/DB-25 connectors are bulky</li></ul></div>
+  </div>
+</div>
+
+<!-- ZIGBEE PAGE -->
+<div class="page" id="page-zigbee">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(62,207,174,0.15);color:var(--teal)">ZB</div>
+    <div><h1 style="color:var(--teal)">ZigBee</h1><span class="proto-meta">IEEE 802.15.4 · Mesh · Ultra-low power · Up to 65,000 nodes</span></div>
+  </div>
+  <div class="callout analogy" style="border-color:rgba(62,207,174,0.3);background:rgba(62,207,174,0.06)">
+    <div class="callout-label" style="color:var(--teal)">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>ZigBee is like a mesh of walkie-talkies in a large building.</strong> There is one coordinator in the lobby (root). Routers on each floor relay messages. Tiny battery-powered sensors in each room are end devices — they sleep most of the time, wake up every 30 seconds, send a small reading, and sleep again. If one floor's router breaks, messages automatically find another path. Battery lasts years because each device transmits so rarely and briefly.</p>
+  </div>
+  <h2>Why ZigBee — and why not Wi-Fi or Bluetooth?</h2>
+  <div class="grid c3">
+    <div class="card" style="border-color:rgba(244,124,106,0.3)"><h4 style="color:var(--coral)">Wi-Fi problems for IoT</h4><ul style="font-size:0.84rem"><li>Uses 100–200 mA — kills batteries fast</li><li>Max ~30 devices per AP</li><li>Expensive per node</li><li>Overkill for tiny sensor data</li></ul></div>
+    <div class="card" style="border-color:rgba(167,139,250,0.3)"><h4 style="color:var(--purple)">Bluetooth problems for IoT</h4><ul style="font-size:0.84rem"><li>Only 7 active slaves</li><li>No true mesh networking</li><li>Short range</li><li>Designed for personal devices</li></ul></div>
+    <div class="card" style="border-color:rgba(62,207,174,0.4)"><h4 style="color:var(--teal)">ZigBee solution</h4><ul style="font-size:0.84rem"><li>Uses µA in sleep, mA when active</li><li>65,000 nodes per network</li><li>Self-healing mesh routing</li><li>Designed for small, infrequent data</li></ul></div>
+  </div>
+  <h2>Technical specifications</h2>
+  <table>
+    <tr><th>Parameter</th><th>Value</th><th>What it means</th></tr>
+    <tr><td>Base standard</td><td>IEEE 802.15.4</td><td>Defines the radio (PHY) and MAC layers. ZigBee builds on top.</td></tr>
+    <tr><td>Frequency bands</td><td>2.4 GHz (16 channels worldwide), 868 MHz Europe (1 ch), 915 MHz USA (10 ch)</td><td>Lower frequency = longer range, lower speed</td></tr>
+    <tr><td>Data rate</td><td>250 kbps (2.4 GHz)</td><td>Slow by design — sensors send small packets, not video</td></tr>
+    <tr><td>Range</td><td>10–100m indoor / 300m outdoor</td><td>Each hop. Mesh extends this to km with enough nodes.</td></tr>
+    <tr><td>Max network nodes</td><td>65,536 (16-bit address)</td><td>Massive for an IoT sensor network</td></tr>
+    <tr><td>Network join time</td><td>~30 milliseconds</td><td>Much faster than Wi-Fi (~seconds)</td></tr>
+    <tr><td>Security</td><td>AES-128 encryption</td><td>Bank-grade encryption at the network layer</td></tr>
+    <tr><td>Current in sleep</td><td>&lt;1 µA</td><td>A AA battery can last 2–5 years!</td></tr>
+  </table>
+  <h2>3 Device types — explained deeply</h2>
+  <div class="stepper">
+    <div class="stepper-header">
+      <div class="s-tab active" onclick="stab(this,'zb',0)">Coordinator</div>
+      <div class="s-tab" onclick="stab(this,'zb',1)">Router</div>
+      <div class="s-tab" onclick="stab(this,'zb',2)">End Device</div>
+    </div>
+    <div class="stepper-body" id="zb-panels">
+      <div class="s-panel active"><strong>ZigBee Coordinator (ZC) — exactly ONE per network</strong><ul><li>Selects the radio channel and PAN ID (Personal Area Network ID) when the network is formed.</li><li>Assigns 16-bit short addresses to devices joining the network.</li><li>Maintains network-wide routing tables and security keys.</li><li>Must always be powered on — cannot sleep.</li><li>In mesh mode, once the network is running, the coordinator acts as just another router.</li><li>Example: A mains-powered gateway device in your home that connects your ZigBee network to the internet.</li></ul></div>
+      <div class="s-panel"><strong>ZigBee Router (ZR) — the network backbone</strong><ul><li>Intermediate nodes that forward (relay) messages between devices.</li><li>Always powered on — must be available to route traffic 24/7.</li><li>Allow end devices to join the network — they act as "parents" for nearby end devices.</li><li>Store messages for sleeping end devices and deliver them when they wake up.</li><li>The more routers, the larger and more resilient the mesh network.</li><li>Example: A smart plug or permanently-powered light switch can act as a ZigBee router.</li></ul></div>
+      <div class="s-panel"><strong>ZigBee End Device (ZED) — the sensors and actuators</strong><ul><li>The leaf nodes — temperature sensors, motion detectors, door/window sensors, smart bulbs.</li><li>Can sleep most of the time — wake only to send/receive, then sleep again. Battery life = years.</li><li>Cannot route messages — all traffic must go through their parent router or coordinator.</li><li>Simplest and cheapest device type in the network.</li><li>Example: A temperature sensor wakes every 60 seconds, transmits 10 bytes of data (takes ~2ms), then sleeps. Average current draw = microamps.</li></ul></div>
+    </div>
+  </div>
+  <h2>3 Network topologies</h2>
+  <div class="diagram-wrap">
+    <svg width="100%" viewBox="0 0 680 200">
+      <text x="90" y="18" fill="#3ecfae" font-size="11" font-weight="700" text-anchor="middle">Star</text>
+      <circle cx="90" cy="95" r="20" fill="#1d4a3a" stroke="#3ecfae" stroke-width="2"/>
+      <text x="90" y="99" fill="#3ecfae" font-size="8" font-weight="700" text-anchor="middle">COORD</text>
+      <circle cx="40" cy="50" r="13" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="40" y="54" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="40" cy="140" r="13" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="40" y="144" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="140" cy="50" r="13" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="140" y="54" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="140" cy="140" r="13" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="140" y="144" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="90" cy="170" r="13" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="90" y="174" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <line x1="73" y1="80" x2="53" y2="63" stroke="#3ecfae" stroke-width="1" opacity="0.7"/>
+      <line x1="73" y1="110" x2="53" y2="127" stroke="#3ecfae" stroke-width="1" opacity="0.7"/>
+      <line x1="107" y1="80" x2="127" y2="63" stroke="#3ecfae" stroke-width="1" opacity="0.7"/>
+      <line x1="107" y1="110" x2="127" y2="127" stroke="#3ecfae" stroke-width="1" opacity="0.7"/>
+      <line x1="90" y1="115" x2="90" y2="157" stroke="#3ecfae" stroke-width="1" opacity="0.7"/>
+      <text x="90" y="192" fill="#7b82a0" font-size="9" text-anchor="middle">Single point of failure</text>
+
+      <text x="340" y="18" fill="#3ecfae" font-size="11" font-weight="700" text-anchor="middle">Tree</text>
+      <circle cx="340" cy="45" r="18" fill="#1d4a3a" stroke="#3ecfae" stroke-width="2"/>
+      <text x="340" y="49" fill="#3ecfae" font-size="7" font-weight="700" text-anchor="middle">COORD</text>
+      <circle cx="280" cy="100" r="15" fill="#1a2e40" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="280" y="104" fill="#5b9cf6" font-size="7" text-anchor="middle">ROUTER</text>
+      <circle cx="400" cy="100" r="15" fill="#1a2e40" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="400" y="104" fill="#5b9cf6" font-size="7" text-anchor="middle">ROUTER</text>
+      <circle cx="250" cy="160" r="12" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="250" y="164" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="310" cy="160" r="12" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="310" y="164" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="370" cy="160" r="12" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="370" y="164" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <circle cx="430" cy="160" r="12" fill="#1a1d28" stroke="#7b82a0" stroke-width="1"/><text x="430" y="164" fill="#7b82a0" font-size="7" text-anchor="middle">END</text>
+      <line x1="325" y1="60" x2="293" y2="87" stroke="#5b9cf6" stroke-width="1"/>
+      <line x1="355" y1="60" x2="387" y2="87" stroke="#5b9cf6" stroke-width="1"/>
+      <line x1="272" y1="114" x2="258" y2="148" stroke="#7b82a0" stroke-width="1"/>
+      <line x1="288" y1="114" x2="302" y2="148" stroke="#7b82a0" stroke-width="1"/>
+      <line x1="392" y1="114" x2="378" y2="148" stroke="#7b82a0" stroke-width="1"/>
+      <line x1="408" y1="114" x2="422" y2="148" stroke="#7b82a0" stroke-width="1"/>
+      <text x="340" y="192" fill="#7b82a0" font-size="9" text-anchor="middle">Fixed paths but scalable</text>
+
+      <text x="590" y="18" fill="#3ecfae" font-size="11" font-weight="700" text-anchor="middle">Mesh</text>
+      <circle cx="560" cy="65" r="15" fill="#1a2e40" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="560" y="69" fill="#5b9cf6" font-size="7" text-anchor="middle">RTR</text>
+      <circle cx="620" cy="95" r="15" fill="#1a2e40" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="620" y="99" fill="#5b9cf6" font-size="7" text-anchor="middle">RTR</text>
+      <circle cx="610" cy="155" r="15" fill="#1a2e40" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="610" y="159" fill="#5b9cf6" font-size="7" text-anchor="middle">RTR</text>
+      <circle cx="550" cy="145" r="15" fill="#1a2e40" stroke="#5b9cf6" stroke-width="1.5"/>
+      <text x="550" y="149" fill="#5b9cf6" font-size="7" text-anchor="middle">RTR</text>
+      <circle cx="575" cy="107" r="18" fill="#1d4a3a" stroke="#3ecfae" stroke-width="2"/>
+      <text x="575" y="111" fill="#3ecfae" font-size="7" font-weight="700" text-anchor="middle">COORD</text>
+      <line x1="562" y1="80" x2="567" y2="91" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="590" y1="106" x2="605" y2="100" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="577" y1="125" x2="597" y2="142" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="558" y1="125" x2="553" y2="132" stroke="#3ecfae" stroke-width="1"/>
+      <line x1="568" y1="78" x2="614" y2="84" stroke="#5b9cf6" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="617" y1="110" x2="613" y2="140" stroke="#5b9cf6" stroke-width="1" stroke-dasharray="3,2"/>
+      <line x1="562" y1="79" x2="556" y2="131" stroke="#5b9cf6" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="590" y="192" fill="#7b82a0" font-size="9" text-anchor="middle">Self-healing, most resilient</text>
+    </svg>
+  </div>
+  <h2>Channel access — CSMA vs GTS</h2>
+  <div class="grid c2">
+    <div class="card" style="--accent:var(--teal)"><h4>CSMA/CA (Contention-based)</h4><p>Before transmitting, a device performs a Clear Channel Assessment — it listens to see if the channel is busy. If busy, it waits a random time and tries again. If clear, it transmits. No pre-scheduling needed. Used in non-beacon mode (no synchronization between devices).</p></div>
+    <div class="card" style="--accent:var(--teal)"><h4>GTS — Guaranteed Time Slots (Contention-free)</h4><p>The coordinator divides time into a superframe. It allocates dedicated time slots (GTS) to specific devices. Each device knows exactly when its slot is — it sleeps all other times and wakes only for its slot. Zero collision risk, predictable latency. Used in beacon-enabled mode.</p></div>
+  </div>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Ultra-low power (years on a battery)</li><li>65,000 nodes per network</li><li>Self-healing mesh routing</li><li>AES-128 security</li><li>Low cost per node</li><li>Multiple topologies supported</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>Low data rate (250 kbps max)</li><li>Not suitable for audio or video</li><li>Interoperability issues between vendors</li><li>Complex protocol stack</li><li>30ms join time</li></ul></div>
+  </div>
+</div>
+
+<!-- BLUETOOTH PAGE -->
+<div class="page" id="page-bluetooth">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(167,139,250,0.15);color:var(--purple)">BT</div>
+    <div><h1 style="color:var(--purple)">Bluetooth</h1><span class="proto-meta">2.4 GHz · FHSS · Piconet (1M+7S) · Ericsson 1994</span></div>
+  </div>
+  <div class="callout analogy" style="border-color:rgba(167,139,250,0.3);background:rgba(167,139,250,0.06)">
+    <div class="callout-label" style="color:var(--purple)">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>Bluetooth is like a conductor with an orchestra.</strong> One conductor (master) coordinates up to 7 musicians (slaves). All communication goes through the conductor — musicians can't directly talk to each other. A "scatternet" is like two orchestras sharing one musician who performs in both groups, bridging them together.</p>
+  </div>
+  <h2>Why "Bluetooth"?</h2>
+  <p>Named after <strong>Harald Bluetooth</strong>, a 10th-century Danish king who united warring Scandinavian tribes. Symbolically, the protocol unites different communication technologies wirelessly. The logo is a runic monogram of his initials H and B combined.</p>
+  <h2>The piconet — Bluetooth's fundamental network</h2>
+  <ul>
+    <li>Exactly <strong>1 master</strong> — controls the piconet clock and hop sequence</li>
+    <li>Up to <strong>7 active slaves</strong> simultaneously</li>
+    <li>Up to <strong>255 parked (sleeping) slaves</strong> — connected but not actively communicating</li>
+    <li>Slaves communicate only with the master, not with each other directly</li>
+    <li>Each device has a unique <strong>48-bit BD_ADDR</strong> (like a MAC address, shown as 6-byte hex)</li>
+    <li>Active slaves get a 3-bit AM_ADDR (Active Member Address, values 1–7). Master uses this to address them within the piconet.</li>
+  </ul>
+  <p>A <strong>scatternet</strong> is formed when one device is simultaneously a slave in one piconet AND the master of another piconet. This "bridge" device allows messages to pass between the two piconets, extending the network range.</p>
+  <h2>Frequency Hopping Spread Spectrum (FHSS)</h2>
+  <p>The 2.4 GHz ISM band is crowded (Wi-Fi, microwaves, ZigBee all use it). Bluetooth avoids interference by rapidly hopping between <strong>79 channels</strong>, each 1 MHz wide, at <strong>1,600 hops per second</strong>. Master and slaves use a shared pseudo-random hop sequence (derived from the master's clock and BD_ADDR) — so they always hop together in sync. Benefits:</p>
+  <ul>
+    <li>If one channel has noise, the next hop lands on a clear channel</li>
+    <li>Multiple piconets in the same area use different hop sequences — they rarely collide</li>
+    <li>Makes eavesdropping difficult — you'd need to know the exact hop sequence</li>
+  </ul>
+  <h2>Bluetooth Protocol Stack</h2>
+  <div class="card" style="--accent:var(--purple);margin:1rem 0">
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <div style="background:rgba(167,139,250,0.15);border:1px solid rgba(167,139,250,0.3);padding:8px 14px;border-radius:6px;font-size:0.87rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><span><strong>TCS</strong> — Telephony Control Protocol. Manages call setup/release.</span><span><strong>SDP</strong> — Service Discovery Protocol. Find what services a device offers.</span><span><strong>RFCOMM</strong> — Emulates a serial RS-232 port over Bluetooth. Used by HC-05.</span></div>
+      <div style="background:rgba(91,156,246,0.1);border:1px solid rgba(91,156,246,0.2);padding:8px 14px;border-radius:6px;font-size:0.87rem"><strong>L2CAP</strong> (Logical Link Control and Adaptation) — Multiplexes higher-layer protocols over Bluetooth. Segments large data into smaller baseband packets. Provides QoS and group management.</div>
+      <div style="background:rgba(62,207,174,0.1);border:1px solid rgba(62,207,174,0.2);padding:8px 14px;border-radius:6px;font-size:0.87rem"><strong>LMP</strong> (Link Manager Protocol) — Authentication, pairing, encryption, power mode negotiation, packet size negotiation between linked devices.</div>
+      <div style="background:rgba(245,197,66,0.1);border:1px solid rgba(245,197,66,0.2);padding:8px 14px;border-radius:6px;font-size:0.87rem"><strong>Baseband</strong> — Physical link layer. Defines packet format (Access Code 72b + Header 54b + Payload 0–2744b), 625µs time slots, addresses (AM_ADDR), ACL and SCO link types, power control.</div>
+      <div style="background:rgba(244,124,106,0.1);border:1px solid rgba(244,124,106,0.2);padding:8px 14px;border-radius:6px;font-size:0.87rem"><strong>Radio</strong> — 2.4–2.4835 GHz, GFSK modulation, 79 channels × 1 MHz, 1600 hops/sec FHSS. Power classes: Class 1 (100mW/100m), Class 2 (2.5mW/10m), Class 3 (1mW/1m).</div>
+    </div>
+  </div>
+  <h2>ACL vs SCO — 2 link types at Baseband</h2>
+  <div class="grid c2">
+    <div class="card" style="--accent:var(--purple)"><h4>ACL — Asynchronous Connection-Less</h4><ul style="font-size:0.86rem"><li>For data (files, internet, text)</li><li>Packet-switched — data sent when available, not on schedule</li><li>Damaged/lost packets ARE retransmitted</li><li>One ACL link per master-slave pair</li><li>Max speed: <strong>721 kbps</strong></li><li>Uses DM (Data Medium) and DH (Data High) packet types</li></ul></div>
+    <div class="card" style="--accent:var(--purple)"><h4>SCO — Synchronous Connection-Oriented</h4><ul style="font-size:0.86rem"><li>For voice (phone calls, headsets)</li><li>Circuit-switched — time slots reserved in advance</li><li>Damaged packets NOT retransmitted (latency > correctness)</li><li>Up to 3 SCO links per master</li><li>Fixed speed: <strong>64 kbps</strong></li><li>Uses HV (High-quality Voice) and DV packet types</li></ul></div>
+  </div>
+  <h2>Bluetooth packet structure</h2>
+  <div class="frame-viz">
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0;flex:3">Access Code<span class="bits">72 bits: Preamble + Sync + Trailer</span></div>
+    <div class="fv-field" style="background:#1a1d28;color:#dde1f0;flex:2">Header<span class="bits">54 bits (18×3 for error correction)</span></div>
+    <div class="fv-field" style="background:#2a1a3a;color:#a78bfa;border-color:#a78bfa;flex:4">Payload<span class="bits">0–2744 bits (user data)</span></div>
+  </div>
+  <table>
+    <tr><th>Packet section</th><th>Size</th><th>What's inside</th></tr>
+    <tr><td>Access Code</td><td>72 bits</td><td>Preamble (4 bits) + Sync word (64 bits, derived from master's BD_ADDR to identify which piconet) + Trailer (4 bits). Used for synchronization and piconet identification.</td></tr>
+    <tr><td>Header</td><td>54 bits</td><td>AM_ADDR (3b, which slave) + TYPE (4b, packet type) + FLOW (1b, stop/go) + ARQN (1b, ACK/NACK) + SEQN (1b, sequence number to detect duplicates) + HEC (8b, header error check). Entire 18 bits repeated 3 times for reliability.</td></tr>
+    <tr><td>Payload</td><td>0–2744 bits</td><td>Payload header + user data body + optional CRC (16-bit).</td></tr>
+  </table>
+  <h2>Connection process — Inquiry → Paging → Connection</h2>
+  <div class="step-row"><div class="step-num" style="background:var(--purple);color:#fff">1</div><div class="step-body"><strong>Inquiry</strong><p>Device A broadcasts inquiry packets on 32 pre-defined channels. Discoverable devices respond with their BD_ADDR, clock offset, and device class. Device A collects responses to build a list of nearby Bluetooth devices.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--purple);color:#fff">2</div><div class="step-body"><strong>Paging</strong><p>Device A (the future master) pages Device B using its BD_ADDR. They synchronize clocks. Device B receives a 3-bit AM_ADDR. Pairing (authentication) using PIN happens here. After paging, Device B is in the piconet.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--purple);color:#fff">3</div><div class="step-body"><strong>Connection modes</strong><p>Connected devices negotiate a power mode. Active = fully awake. Sniff = wakes periodically. Hold = sleeps for a set period. Park = deepest sleep (up to 255 parked devices).</p></div></div>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Wireless personal area network</li><li>Works with audio (SCO) and data (ACL)</li><li>Widely supported on all smartphones</li><li>FHSS avoids interference</li><li>BLE (Bluetooth Low Energy) for IoT</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>Only 7 active slaves per master</li><li>No true mesh networking</li><li>Shorter range than Wi-Fi</li><li>Pairing process can be cumbersome</li><li>Crowded 2.4 GHz band</li></ul></div>
+  </div>
+</div>
+
+<!-- WIFI PAGE -->
+<div class="page" id="page-wifi">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(244,124,106,0.15);color:var(--coral)">WiFi</div>
+    <div><h1 style="color:var(--coral)">Wi-Fi (IEEE 802.11)</h1><span class="proto-meta">Wireless LAN · Infrastructure or Ad-hoc · SSID/WPA · High speed</span></div>
+  </div>
+  <div class="callout analogy" style="border-color:rgba(244,124,106,0.3);background:rgba(244,124,106,0.06)">
+    <div class="callout-label" style="color:var(--coral)">Real-world analogy</div>
+    <p style="color:var(--text);margin:0"><strong>Wi-Fi is like a mobile phone cell tower for your home or office.</strong> The Access Point (AP/router) is your local tower. All your devices connect to it wirelessly. The AP routes traffic between devices and to the internet. The SSID is the tower's visible name. The WPA password is the gate to enter. In ad-hoc mode (no AP), devices form a direct P2P connection — like two walkie-talkies.</p>
+  </div>
+  <h2>What exactly is Wi-Fi?</h2>
+  <p>Wi-Fi is a marketing name (stands for <strong>Wireless Fidelity</strong>) for devices implementing the <strong>IEEE 802.11</strong> family of wireless LAN (WLAN) standards. IEEE 802 is a family covering all LAN technologies: 802.3 = Ethernet, 802.11 = Wi-Fi, 802.15.4 = ZigBee.</p>
+  <h2>Key Wi-Fi components — explained</h2>
+  <table>
+    <tr><th>Component</th><th>What it is</th><th>Key fact</th></tr>
+    <tr><td>Access Point (AP)</td><td>Wireless transceiver that connects wireless devices to the wired network and internet. Usually combined with a router in home use.</td><td>Range: 30–50m indoor, 100m outdoor. Serves up to ~30 simultaneous users well.</td></tr>
+    <tr><td>Wi-Fi Adapter/Card</td><td>Hardware inside a device (phone, laptop) that can send and receive Wi-Fi radio signals. Can be internal chip or external USB dongle.</td><td>Operates at 2.4 GHz or 5 GHz or both (dual-band).</td></tr>
+    <tr><td>SSID</td><td>Service Set Identifier — the network name you see when scanning for Wi-Fi. Up to 32 characters. Can be hidden (not broadcast).</td><td>Multiple APs can share the same SSID for seamless roaming.</td></tr>
+    <tr><td>BSSID</td><td>Basic Service Set ID — the MAC address of the specific AP. Identifies one particular AP even if multiple APs share the same SSID.</td><td>Used by devices during roaming to pick the strongest AP.</td></tr>
+    <tr><td>WPA-PSK</td><td>Wi-Fi Protected Access - Pre-Shared Key. The password-based authentication and encryption system. WPA → WPA2 → WPA3 (most secure).</td><td>WPA3 uses SAE (Simultaneous Authentication of Equals) — much harder to crack than WPA2.</td></tr>
+    <tr><td>Channel</td><td>Subdivision of the radio band. 2.4 GHz has 14 channels (each 22 MHz wide, only 3 non-overlapping). 5 GHz has 23+ non-overlapping channels.</td><td>Neighboring APs should use different channels to avoid interference.</td></tr>
+    <tr><td>Hotspot</td><td>Geographic area where Wi-Fi internet access is available to the public — coffee shop, airport, library, etc.</td><td>Usually open (no password) or uses captive portal login.</td></tr>
+  </table>
+  <h2>Infrastructure mode — step by step</h2>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">1</div><div class="step-body"><strong>Scanning for networks</strong><p>Your device's Wi-Fi radio listens for beacon frames — the AP broadcasts these every 100ms, announcing its SSID, supported speeds, and security type. Your device displays all detected SSIDs as a list. You can also send Probe Request frames to actively scan.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">2</div><div class="step-body"><strong>Authentication</strong><p>You select a network and enter the password. The device and AP perform the WPA handshake — a 4-step cryptographic exchange. Neither side ever sends the actual password; both independently derive session keys from it. After handshake, all traffic is encrypted.</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">3</div><div class="step-body"><strong>Association</strong><p>Your device sends an Association Request to the AP. The AP assigns it an Association ID (AID) and adds it to its station table. Your device is now "on the network."</p></div></div>
+  <div class="step-row"><div class="step-num" style="background:var(--coral)">4</div><div class="step-body"><strong>DHCP — getting an IP address</strong><p>Your device broadcasts a DHCP Discover message. The router's DHCP server responds with an IP address, subnet mask, gateway, and DNS server. Now the device can send traffic to the internet.</p></div></div>
+  <h2>Ad-hoc mode (IBSS)</h2>
+  <p>Devices talk directly without any AP. One device creates the network and others join. Also called IBSS (Independent Basic Service Set). Good for quick file sharing, local gaming, emergency networking. No internet access (no gateway). Range limited to device-to-device radio reach.</p>
+  <h2>802.11 version history</h2>
+  <table>
+    <tr><th>Standard</th><th>Wi-Fi name</th><th>Max speed</th><th>Frequency</th><th>Year</th></tr>
+    <tr><td>802.11b</td><td>Wi-Fi 1</td><td>11 Mbps</td><td>2.4 GHz</td><td>1999</td></tr>
+    <tr><td>802.11a</td><td>Wi-Fi 2</td><td>54 Mbps</td><td>5 GHz</td><td>1999</td></tr>
+    <tr><td>802.11g</td><td>Wi-Fi 3</td><td>54 Mbps</td><td>2.4 GHz</td><td>2003</td></tr>
+    <tr><td>802.11n</td><td>Wi-Fi 4</td><td>600 Mbps</td><td>2.4 / 5 GHz</td><td>2009</td></tr>
+    <tr><td>802.11ac</td><td>Wi-Fi 5</td><td>3.5 Gbps</td><td>5 GHz</td><td>2013</td></tr>
+    <tr><td>802.11ax</td><td>Wi-Fi 6 / 6E</td><td>9.6 Gbps</td><td>2.4 / 5 / 6 GHz</td><td>2019</td></tr>
+  </table>
+  <div class="pros-cons">
+    <div class="pros"><h4>Advantages</h4><ul><li>Very high speed (up to Gbps with modern standards)</li><li>Wide coverage (100s of metres with good AP)</li><li>Seamless roaming between multiple APs</li><li>Full internet access via AP</li><li>Strong WPA3 security</li><li>Unlicensed spectrum — free to use</li></ul></div>
+    <div class="cons"><h4>Disadvantages</h4><ul><li>High power — not battery-friendly</li><li>Interference from other 2.4 GHz devices</li><li>Performance drops through walls/floors</li><li>Security vulnerabilities if misconfigured</li><li>~30 users per AP before degradation</li></ul></div>
+  </div>
+</div>
+
+<!-- COMPARE ALL PAGE -->
+<div class="page" id="page-compare">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(123,130,160,0.15);color:var(--muted)">ALL</div>
+    <div><h1>Protocol Comparison</h1><span class="proto-meta">All 7 protocols at a glance</span></div>
+  </div>
+  <div style="overflow-x:auto">
+  <table style="min-width:720px">
+    <tr><th>Protocol</th><th>Wires</th><th>Max Speed</th><th>Range</th><th>Duplex</th><th>Topology</th><th>ACK?</th><th>Primary Use</th></tr>
+    <tr><td style="color:var(--blue);font-weight:600">I²C</td><td>2 (SDA, SCL)</td><td>400kbps–3.4Mbps</td><td>On-board (~1m)</td><td>Half</td><td>Multi-master, multi-slave</td><td>Yes (every byte)</td><td>On-board sensors, EEPROMs, displays</td></tr>
+    <tr><td style="color:var(--coral);font-weight:600">SPI</td><td>4 (MOSI,MISO,SCLK,CS)</td><td>10+ Mbps</td><td>On-board</td><td>Full</td><td>Single master only</td><td>No</td><td>SD cards, flash memory, LCDs</td></tr>
+    <tr><td style="color:var(--amber);font-weight:600">CAN</td><td>2 (CAN_H, CAN_L)</td><td>1Mbps @ 40m</td><td>40m–1km</td><td>Half</td><td>Multi-master bus</td><td>Yes (ACK slot)</td><td>Automotive ECUs, industrial control</td></tr>
+    <tr><td style="color:var(--green);font-weight:600">RS-232</td><td>2 min (TXD,RXD,GND)</td><td>115.2 kbps</td><td>~15m</td><td>Full</td><td>Point-to-point only</td><td>No (hw handshake)</td><td>Computer–modem, legacy serial</td></tr>
+    <tr><td style="color:var(--teal);font-weight:600">ZigBee</td><td>Wireless (2.4 GHz)</td><td>250 kbps</td><td>10–300m</td><td>Half</td><td>Star / Tree / Mesh</td><td>Yes</td><td>IoT, WSN, smart home sensors</td></tr>
+    <tr><td style="color:var(--purple);font-weight:600">Bluetooth</td><td>Wireless (2.4 GHz)</td><td>721kbps (ACL)</td><td>10–100m</td><td>Full (ACL)</td><td>Piconet 1M+7S</td><td>Yes (ACL)</td><td>Headsets, phones, BLE wearables</td></tr>
+    <tr><td style="color:var(--coral);font-weight:600">Wi-Fi</td><td>Wireless (2.4/5 GHz)</td><td>up to 9.6 Gbps</td><td>50–300m</td><td>Full</td><td>AP-based / Ad-hoc</td><td>Yes</td><td>Internet access, WLAN</td></tr>
+  </table>
+  </div>
+  <h2>When to use which?</h2>
+  <table>
+    <tr><th>Situation</th><th>Best protocol</th><th>Why</th></tr>
+    <tr><td>Multiple sensors on one microcontroller board</td><td style="color:var(--blue)">I²C</td><td>Many devices, only 2 wires, address-based selection</td></tr>
+    <tr><td>Fast data to SD card / ADC / LCD on board</td><td style="color:var(--coral)">SPI</td><td>Full-duplex, fastest, simple CS selection</td></tr>
+    <tr><td>ECUs in a car / industrial machines</td><td style="color:var(--amber)">CAN</td><td>Multi-master, noise-immune, long distance</td></tr>
+    <tr><td>Legacy computer or PLC serial port</td><td style="color:var(--green)">RS-232</td><td>Universal legacy standard, simple, robust</td></tr>
+    <tr><td>100+ battery-powered IoT sensors in a building</td><td style="color:var(--teal)">ZigBee</td><td>Mesh, ultra-low power, 65K nodes</td></tr>
+    <tr><td>Wireless headset, keyboard, phone pairing</td><td style="color:var(--purple)">Bluetooth</td><td>Short-range PAN, audio support, on all phones</td></tr>
+    <tr><td>Device needing internet access wirelessly</td><td style="color:var(--coral)">Wi-Fi</td><td>High speed, connects to existing infrastructure</td></tr>
+  </table>
+</div>
+
+<!-- EXAM CHEATSHEET -->
+<div class="page" id="page-exam">
+  <div class="proto-hero">
+    <div class="proto-icon" style="background:rgba(245,197,66,0.15);color:var(--amber)">✓</div>
+    <div><h1>Exam Cheatsheet</h1><span class="proto-meta">Everything you MUST memorise — rapid revision</span></div>
+  </div>
+  <div class="callout tip">
+    <div class="callout-label">Master mnemonic — all 7 protocols</div>
+    <p style="margin:0;color:var(--text);font-size:1.05rem">"<strong style="color:var(--blue)">I</strong> <strong style="color:var(--coral)">S</strong>ee <strong style="color:var(--amber)">C</strong>ars <strong style="color:var(--green)">R</strong>acing, <strong style="color:var(--purple)">B</strong>ut <strong style="color:var(--teal)">Z</strong>ipping <strong style="color:var(--coral)">W</strong>irelessly!"<br><span style="font-size:0.85rem;color:var(--muted)">I²C → SPI → CAN → RS-232 → Bluetooth → ZigBee → Wi-Fi</span></p>
+  </div>
+  <div class="grid c2">
+    <div class="card" style="border-color:rgba(91,156,246,0.4)">
+      <h4 style="color:var(--blue)">I²C Key Facts</h4>
+      <ul style="font-size:0.83rem">
+        <li>Inventor: <strong>Philips, 1982</strong></li>
+        <li>Wires: <strong>2 — SDA (data), SCL (clock)</strong></li>
+        <li>Address: <strong>7-bit</strong> (112 usable) or 10-bit</li>
+        <li>ACK after <strong>every byte</strong></li>
+        <li>START: SDA ↓ while SCL HIGH</li>
+        <li>STOP: SDA ↑ while SCL HIGH</li>
+        <li>Open-drain logic + pull-up resistors</li>
+        <li>Arduino: SDA=A4, SCL=A5</li>
+        <li>Multi-master + multi-slave supported</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(244,124,106,0.4)">
+      <h4 style="color:var(--coral)">SPI Key Facts</h4>
+      <ul style="font-size:0.83rem">
+        <li>Wires: <strong>4 — MOSI, MISO, SCLK, CS/SS</strong></li>
+        <li>Full-duplex: <strong>YES</strong></li>
+        <li>Masters: <strong>ONE only</strong></li>
+        <li>CS LOW = slave selected</li>
+        <li>MSB first on MOSI</li>
+        <li>4 clock modes: CPOL × CPHA (0,0 most common)</li>
+        <li>Configs: Independent CS or Daisy chain</li>
+        <li>NO ACK — no delivery confirmation</li>
+        <li>Fastest wired protocol (~10 Mbps)</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(245,197,66,0.4)">
+      <h4 style="color:var(--amber)">CAN Key Facts</h4>
+      <ul style="font-size:0.83rem">
+        <li>Inventor: <strong>Bosch, 1983</strong></li>
+        <li>Wires: <strong>2 — CAN_H and CAN_L</strong></li>
+        <li>ID: <strong>11-bit standard / 29-bit extended</strong></li>
+        <li>Speed: <strong>1 Mbps @ 40m</strong></li>
+        <li>Dominant=0 (bus pulled LOW), Recessive=1</li>
+        <li>Arbitration: <strong>lowest ID wins</strong></li>
+        <li>Termination: <strong>120Ω at each end</strong></li>
+        <li>Bit stuffing: after 5 same bits, insert opposite</li>
+        <li>4 frame types: Data, Remote, Error, Overload</li>
+        <li>Frame fields: SOF, ID, RTR, IDE, r0, DLC, Data, CRC, ACK, EOF, IFS</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(93,216,138,0.4)">
+      <h4 style="color:var(--green)">RS-232 Key Facts</h4>
+      <ul style="font-size:0.83rem">
+        <li>Standard: <strong>EIA RS-232-C, 1969</strong></li>
+        <li>DTE = computer, DCE = modem</li>
+        <li>Logic 1 = <strong>NEGATIVE voltage (-3V to -15V)</strong></li>
+        <li>Logic 0 = <strong>POSITIVE voltage (+3V to +15V)</strong></li>
+        <li>Handshake pair: <strong>RTS (7) ↔ CTS (8)</strong></li>
+        <li>Key pins: TXD(3), RXD(2), GND(5)</li>
+        <li>Range: <strong>~15 metres</strong></li>
+        <li>Point-to-point only (no bus)</li>
+        <li>Needs MAX232 chip for microcontrollers</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(62,207,174,0.4)">
+      <h4 style="color:var(--teal)">ZigBee Key Facts</h4>
+      <ul style="font-size:0.83rem">
+        <li>Standard: <strong>IEEE 802.15.4</strong></li>
+        <li>Frequency: <strong>2.4 GHz (16 channels)</strong></li>
+        <li>Data rate: <strong>250 kbps</strong></li>
+        <li>Range: <strong>10–300m</strong></li>
+        <li>Max nodes: <strong>65,536</strong></li>
+        <li>3 device types: <strong>Coordinator (1), Router, End Device</strong></li>
+        <li>3 topologies: <strong>Star, Tree, Mesh</strong></li>
+        <li>Channel access: <strong>CSMA/CA or GTS</strong></li>
+        <li>Security: <strong>AES-128 encryption</strong></li>
+        <li>Ultra low power — years on battery</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(167,139,250,0.4)">
+      <h4 style="color:var(--purple)">Bluetooth Key Facts</h4>
+      <ul style="font-size:0.83rem">
+        <li>Inventor: <strong>Ericsson, 1994</strong></li>
+        <li>Frequency: <strong>2.4 GHz, 79 channels, 1MHz each</strong></li>
+        <li>Hopping: <strong>FHSS at 1,600 hops/sec</strong></li>
+        <li>Piconet: <strong>1 master + 7 active slaves</strong></li>
+        <li>Address: <strong>48-bit BD_ADDR</strong></li>
+        <li>Active member: <strong>3-bit AM_ADDR (1–7)</strong></li>
+        <li>Link types: <strong>ACL</strong> (data, 721kbps) / <strong>SCO</strong> (voice, 64kbps)</li>
+        <li>Packet: Access Code (72b) + Header (54b) + Payload</li>
+        <li>Modes: Active → Sniff → Hold → Park (decreasing power)</li>
+        <li>Connection: <strong>Inquiry → Paging → Connection</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="border-color:rgba(244,124,106,0.4);margin-top:0.5rem">
+    <h4 style="color:var(--coral)">Wi-Fi Key Facts</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 2rem">
+      <ul style="font-size:0.83rem">
+        <li>Standard: <strong>IEEE 802.11 WLAN</strong></li>
+        <li>Wi-Fi = <strong>Wireless Fidelity</strong></li>
+        <li>Modes: <strong>Infrastructure (AP) vs Ad-hoc (P2P)</strong></li>
+        <li>AP range: 100–150ft indoor, 300ft outdoor</li>
+        <li>Users per AP: <strong>~30 simultaneous</strong></li>
+      </ul>
+      <ul style="font-size:0.83rem">
+        <li>SSID = network name (max 32 characters)</li>
+        <li>Security: <strong>WPA → WPA2 → WPA3</strong></li>
+        <li>Connection: Scan → Authenticate → Associate → DHCP</li>
+        <li>Arduino: uses <strong>ESP8266 module</strong></li>
+        <li>Limitations: high power, interference, range</li>
+      </ul>
+    </div>
+  </div>
+  <h2>Tricky comparisons — common exam traps</h2>
+  <div class="callout expert">
+    <div class="callout-label">Differentiate these!</div>
+    <p style="color:var(--text);margin:0;line-height:2">
+      <strong style="color:var(--blue)">I²C vs SPI:</strong> I²C = 2 wires, has ACK, uses addresses (like calling by name). SPI = 4 wires, no ACK, uses physical CS pin (like plugging into a socket). SPI is faster and full-duplex.<br>
+      <strong style="color:var(--teal)">ZigBee vs Bluetooth:</strong> ZigBee = 65K nodes, years battery life, mesh, slow 250kbps, IoT. Bluetooth = 7 slaves, audio/data, FHSS, personal area network.<br>
+      <strong style="color:var(--amber)">CAN dominant vs recessive:</strong> Dominant = logic 0 = bus LOW = any node can force this. Recessive = logic 1 = bus HIGH = only when ALL nodes release.<br>
+      <strong style="color:var(--green)">RS-232 inverted logic:</strong> Unlike ALL other protocols, -ve voltage = 1 and +ve voltage = 0. This is the most commonly confused RS-232 fact!<br>
+      <strong style="color:var(--purple)">ACL vs SCO in Bluetooth:</strong> ACL = data (retransmits errors, 721kbps). SCO = voice (no retransmit, 64kbps). ACL cares about correctness; SCO cares about timing.
+    </p>
+  </div>
+</div>
+
+</div><!-- end .main -->
+<script>
+function show(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function stab(btn,group,idx){
+  const c=document.getElementById(group+'-panels');
+  c.querySelectorAll('.s-panel').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  btn.closest('.stepper').querySelectorAll('.s-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+}
+</script>
+</body>
+</html>
